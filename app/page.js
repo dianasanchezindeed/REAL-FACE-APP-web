@@ -463,6 +463,37 @@ export default function Home() {
       </section>
 
 
+      {/* DENTRO DE LA APP */}
+      <section style={{ padding: 'clamp(70px,10vw,120px) 24px', position: 'relative', overflow: 'hidden' }}>
+        <div className="orb" style={{ width: 700, height: 700, top: '40%', left: '50%', transform: 'translate(-50%,-50%)', background: 'radial-gradient(circle, rgba(232,84,122,0.09) 0%, transparent 60%)' }}/>
+        <div style={{ maxWidth: 1200, margin: '0 auto', position: 'relative', zIndex: 2 }}>
+          <div style={{ textAlign: 'center', marginBottom: 64 }}>
+            <div className="reveal" style={{ fontSize: 16, letterSpacing: 3, textTransform: 'uppercase', color: 'rgba(232,84,122,0.8)', marginBottom: 20 }}>Dentro de la app</div>
+            <h2 className="reveal delay-100 font-display" style={{ fontSize: 'clamp(2.6rem, 7vw, 5rem)', fontWeight: 300, lineHeight: 1.15, fontStyle: 'italic' }}>
+              Del perfil<br/><span className="gradient-text">a la cita real.</span>
+            </h2>
+          </div>
+          <div className="app-showcase">
+            {[
+              { img: '/app/1-perfiles.webp', n: '01', title: '3 perfiles para ti', text: 'Con sus fotos y vuestro porcentaje de compatibilidad.' },
+              { img: '/app/2-perfil.webp', n: '02', title: 'Lo que tenéis en común', text: 'Descubre por qué encajáis antes de decidir.' },
+              { img: '/app/3-match.webp', n: '03', title: 'Es un match', text: 'Sin chat: el siguiente paso es veros en persona.' },
+              { img: '/app/4-plan.webp', n: '04', title: 'Elige el plan', text: 'Cafetería, bar de tapas, restaurante o bar de copas.' },
+              { img: '/app/5-hora.webp', n: '05', title: 'Día y hora', text: 'Reserváis vuestra plaza y la cita queda confirmada.' },
+            ].map((s, i) => (
+              <div key={i} className={`app-shot reveal delay-${i * 100}`}>
+                <img src={s.img} alt={s.title} loading="lazy" width={440} height={880}/>
+                <div style={{ marginTop: 24, textAlign: 'center' }}>
+                  <span className="gradient-text" style={{ fontSize: 15 }}>{s.n}</span>
+                  <h4 style={{ fontSize: '1.15rem', fontWeight: 500, margin: '6px 0' }}>{s.title}</h4>
+                  <p style={{ fontSize: '0.98rem', color: 'var(--text-muted)', lineHeight: 1.55 }}>{s.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* VALUE PROPS */}
       <section style={{ padding: 'clamp(60px,10vw,100px) 24px', position: 'relative', overflow: 'hidden' }}>
         <div style={{ maxWidth: 900, margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 2 }}>

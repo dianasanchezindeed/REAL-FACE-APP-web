@@ -297,3 +297,39 @@ section { position: relative; overflow: hidden; }
   pointer-events: none;
   z-index: 0;
 }
+
+/* ─── DENTRO DE LA APP ─── */
+.app-showcase {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  align-items: start;
+}
+.app-shot:nth-child(even) { margin-top: 56px; }
+.app-shot img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 13% / 6%;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 50px rgba(232,84,122,0.12);
+  animation: float 6s ease-in-out infinite;
+}
+.app-shot:nth-child(2) img { animation-delay: -1.2s; }
+.app-shot:nth-child(3) img { animation-delay: -2.4s; }
+.app-shot:nth-child(4) img { animation-delay: -3.6s; }
+.app-shot:nth-child(5) img { animation-delay: -4.8s; }
+
+@media (max-width: 900px) {
+  .app-showcase {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 24px 24px;
+    margin: 0 -24px;
+    scrollbar-width: none;
+  }
+  .app-showcase::-webkit-scrollbar { display: none; }
+  .app-shot { flex: 0 0 68%; max-width: 300px; scroll-snap-align: center; }
+  .app-shot:nth-child(even) { margin-top: 0; }
+}

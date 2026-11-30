@@ -661,7 +661,7 @@ export default function Home() {
             <div style={{ width: 80, height: 80, borderRadius: '50%', background: 'linear-gradient(135deg, #e8547a, #9b5de5)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 32, margin: '0 auto', boxShadow: '0 0 60px rgba(232,84,122,0.4), 0 0 120px rgba(155,93,229,0.2)' }}>✦</div>
           </div>
           <h2 className="reveal delay-100 font-display" style={{ fontSize: 'clamp(2.5rem, 8vw, 5.5rem)', fontWeight: 300, lineHeight: 1.1, fontStyle: 'italic', marginBottom: 32 }}>
-            <span className="gradient-text">Las mejores conexiones</span><br/>empiezan por conocerse en persona.
+            <span className="gradient-text">Las mejores conexiones</span><br/>empiezan por conocerse en persona.
           </h2>
           <div className="reveal delay-200">
             <button onClick={scrollToWaitlist} style={{

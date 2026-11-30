@@ -297,7 +297,7 @@ export default function Home() {
           fontSize: 13, fontFamily: 'var(--font-body)', fontWeight: 400,
           cursor: 'pointer', border: 'none', color: 'white'
         }}>
-          <span>Lista de espera</span>
+          <span>Únete ahora</span>
         </button>
       </nav>
 
@@ -318,7 +318,7 @@ export default function Home() {
             background: 'rgba(232,84,122,0.1)', border: '1px solid rgba(232,84,122,0.25)' }}>
             <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#e8547a', boxShadow: '0 0 8px #e8547a' }}/>
             <span style={{ fontSize: 14, color: '#f8c8d4', letterSpacing: 1.5, textTransform: 'uppercase' }}>
-              Próximamente · Madrid, Barcelona y Sevilla
+              Ciudades de lanzamiento · Madrid, Barcelona, Sevilla
             </span>
           </div>
 
@@ -338,12 +338,12 @@ export default function Home() {
   color: '#ffffff',
   marginBottom: 24, fontStyle: 'italic',
 }}>
-  <span className="hero-line" style={{ display: 'block' }}>La app para la gente que</span>
-  <span className="hero-line" style={{ display: 'block' }}>busca{' '}
+  <span className="hero-line" style={{ display: 'block' }}>La app para personas que</span>
+  <span className="hero-line" style={{ display: 'block' }}>buscan una{' '}
   <span style={{
     background: 'linear-gradient(135deg, #f8c8d4, #e8547a 40%, #9b5de5)',
     WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text'
-  }}>algo serio.</span></span>
+  }}>relación seria.</span></span>
 </h1>
 
           <div className="reveal delay-300" style={{ maxWidth: 720, margin: '0 auto 48px', display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -405,9 +405,9 @@ export default function Home() {
         <div className="orb" style={{ width: 700, height: 700, top: '50%', left: '50%', transform: 'translate(-50%,-50%)', background: 'radial-gradient(circle, rgba(155,93,229,0.1) 0%, transparent 60%)' }}/>
         <div style={{ maxWidth: 1100, margin: '0 auto', position: 'relative', zIndex: 2 }}>
           <div style={{ textAlign: 'center', marginBottom: 80 }}>
-            <div className="reveal" style={{ fontSize: 16, letterSpacing: 3, textTransform: 'uppercase', color: 'rgba(180,130,255,0.85)', marginBottom: 20 }}>La magia</div>
+            <div className="reveal" style={{ fontSize: 16, letterSpacing: 3, textTransform: 'uppercase', color: 'rgba(180,130,255,0.85)', marginBottom: 20 }}>Compatibilidad real</div>
             <h2 className="reveal delay-100 font-display" style={{ fontSize: 'clamp(2.6rem, 7vw, 5rem)', fontWeight: 300, lineHeight: 1.15, fontStyle: 'italic' }}>
-              Te conoce antes<br/><span className="gradient-text">de conectarte.</span>
+              Solo personas que<br/><span className="gradient-text">realmente encajan contigo.</span>
             </h2>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 48, alignItems: 'center' }}>
@@ -422,12 +422,16 @@ export default function Home() {
                   <div className="gradient-text" style={{ fontSize: '1.5rem', fontWeight: 300, fontFamily: 'var(--font-display)' }}>87%</div>
                 </div>
                 {[
+                  { label: 'Ambos buscáis una relación seria', color: '#e8547a' },
+                  { label: 'Ambos sois sociables', color: '#9b5de5' },
+                  { label: 'Compartís un estilo de vida activo', color: '#4cc9f0' },
                   { label: 'Ambos queréis tener hijos', color: '#e8547a' },
                   { label: 'Os gusta hacer senderismo', color: '#9b5de5' },
-                  { label: 'Os gusta tomar vinos', color: '#4cc9f0' },
+                  { label: 'Os gusta viajar y hacer deporte', color: '#4cc9f0' },
                   { label: 'Os encanta la lectura', color: '#e8547a' },
                   { label: 'Queréis quedaros a vivir en la misma ciudad', color: '#9b5de5' },
                   { label: 'Os interesa hablar de psicología, historia, filosofía y arte', color: '#4cc9f0' },
+                  { label: 'Ninguno de los dos fumáis ni bebéis', color: '#e8547a' },
                 ].map((item, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 12 }}>
                     <span style={{ color: item.color, fontSize: 14, lineHeight: 1.45, textShadow: `0 0 8px ${item.color}60` }}>✓</span>
@@ -440,8 +444,8 @@ export default function Home() {
               {[
                 { icon: "01", title: "Primero, te conocemos.", body: "Responde preguntas sobre tu personalidad, valores, intereses y lo que buscas en una relación." },
                 { icon: "02", title: "Te mostramos personas compatibles.", body: "De 3 en 3, con sus fotos, vuestro porcentaje de compatibilidad y lo que tenéis en común." },
-                { icon: "03", title: "Si os interesáis los dos, es un match.", body: "Propón una cita en uno de nuestros locales: elige plan, día y hora." },
-                { icon: "04", title: "Reservad vuestra plaza.", body: "Cuando los dos reserváis vuestra plaza (10 € por persona), la cita queda confirmada. Y os conocéis en persona." },
+                { icon: "03", title: "Si os interesáis los dos, es un match.", body: "Propón una cita: elige plan, día y hora." },
+                { icon: "04", title: "Reservad vuestra plaza.", body: "Cuando los dos reserváis vuestra plaza, la cita queda confirmada y os conocéis en persona." },
               ].map((item, i) => (
                 <div key={i} style={{ display: 'flex', gap: 20 }}>
                   <div style={{ width: 44, height: 44, borderRadius: 12, flexShrink: 0, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -567,7 +571,7 @@ export default function Home() {
         },
         {
           icon: '✖',
-          label: 'Sistema anti-ghosting y sin fomo',
+          label: 'Sistema anti-ghosting',
           sub: 'Máximo 5 matches activos a la vez, para que te centres en quien de verdad te interesa.'
         },
         {
@@ -610,7 +614,7 @@ export default function Home() {
       <div>
         <div style={{ fontSize: 12, letterSpacing: 3, textTransform: 'uppercase', color: 'rgba(76,201,240,0.85)', marginBottom: 4 }}>Seguridad</div>
         <p style={{ fontSize: '0.98rem', color: 'var(--text-muted)', lineHeight: 1.55 }}>
-          Puedes reportar y bloquear cualquier perfil. Revisamos cada reporte en menos de 24 horas.
+          Verificamos manualmente todos los perfiles para asegurarnos de que son personas reales. Sin verificarte, no puedes reservar ni ir a ninguna cita. Además, puedes reportar y bloquear cualquier perfil.
         </p>
       </div>
     </div>
@@ -633,6 +637,13 @@ export default function Home() {
           <p className="reveal delay-200" style={{ fontSize: '1.3rem', color: 'var(--text-muted)', marginBottom: 48, lineHeight: 1.7 }}>
             Déjanos tus datos y te avisaremos cuando puedas empezar a conocer personas compatibles contigo.
           </p>
+          <div className="reveal delay-200" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 18px', borderRadius: 50, marginTop: -24, marginBottom: 40,
+            background: 'rgba(155,93,229,0.1)', border: '1px solid rgba(155,93,229,0.3)' }}>
+            <span className="gradient-text" style={{ fontSize: 12 }}>✦</span>
+            <span style={{ fontSize: 15, color: 'rgba(240,236,234,0.85)' }}>
+              Próximamente, nuevas ciudades. Apúntate y escribe la tuya.
+            </span>
+          </div>
           <div className="reveal delay-300" style={{ display: 'flex', justifyContent: 'center' }}>
             <WaitlistForm />
           </div>
@@ -650,7 +661,7 @@ export default function Home() {
             <div style={{ width: 80, height: 80, borderRadius: '50%', background: 'linear-gradient(135deg, #e8547a, #9b5de5)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 32, margin: '0 auto', boxShadow: '0 0 60px rgba(232,84,122,0.4), 0 0 120px rgba(155,93,229,0.2)' }}>✦</div>
           </div>
           <h2 className="reveal delay-100 font-display" style={{ fontSize: 'clamp(2.5rem, 8vw, 5.5rem)', fontWeight: 300, lineHeight: 1.1, fontStyle: 'italic', marginBottom: 32 }}>
-            <span className="gradient-text">El futuro</span><br/>de conocer personas.
+            <span className="gradient-text">Las mejores conexiones</span><br/>empiezan por conocerse en persona.
           </h2>
           <div className="reveal delay-200">
             <button onClick={scrollToWaitlist} style={{

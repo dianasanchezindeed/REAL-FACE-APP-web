@@ -346,15 +346,15 @@ export default function Home() {
   }}>relación seria.</span></span>
 </h1>
 
-          <div className="reveal delay-300" style={{ maxWidth: 720, margin: '0 auto 48px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div className="reveal delay-300" style={{ maxWidth: 720, margin: '0 auto 52px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22 }}>
             <p style={{ fontSize: 'clamp(1.2rem, 2.4vw, 1.45rem)', color: 'rgba(240,236,234,0.85)', lineHeight: 1.6 }}>
               Conoce personas compatibles contigo según tu personalidad, tus valores, tus intereses y lo que buscas en una pareja.
             </p>
-            <p style={{ fontSize: 'clamp(1.2rem, 2.4vw, 1.45rem)', color: 'rgba(240,236,234,0.85)', lineHeight: 1.6 }}>
+            <p className="font-display gradient-text" style={{ fontSize: 'clamp(1.6rem, 3.4vw, 2.2rem)', fontStyle: 'italic', fontWeight: 400, lineHeight: 1.3 }}>
               Te explicamos por qué podéis encajar.
             </p>
-            <p style={{ fontSize: 'clamp(1.1rem, 2.2vw, 1.3rem)', color: 'var(--text-muted)', lineHeight: 1.6 }}>
-              Sin chat ni conversaciones interminables. Si ambos os dais match, podéis reservar una cita y conoceros en persona.
+            <p style={{ fontSize: 'clamp(0.85rem, 1.6vw, 0.95rem)', letterSpacing: 3, textTransform: 'uppercase', color: 'rgba(180,130,255,0.85)', lineHeight: 1.6 }}>
+              Sin chats ni conversaciones interminables
             </p>
           </div>
 

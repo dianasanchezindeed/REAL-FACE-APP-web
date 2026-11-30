@@ -310,8 +310,7 @@ section { position: relative; overflow: hidden; }
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 13% / 6%;
-  box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 50px rgba(232,84,122,0.12);
+  filter: drop-shadow(0 30px 50px rgba(0,0,0,0.55)) drop-shadow(0 0 30px rgba(232,84,122,0.12));
   animation: float 6s ease-in-out infinite;
 }
 .app-shot:nth-child(2) img { animation-delay: -1.2s; }

@@ -1,9 +1,11 @@
+import '@fontsource-variable/newsreader/opsz.css'
+import '@fontsource-variable/hanken-grotesk'
 import './globals.css'
 import CookieConsent from './CookieConsent'
 
 export const metadata = {
-  title: 'RealFace — La app para personas que buscan una relación seria',
-  description: 'Conoce personas compatibles contigo según tu personalidad, tus valores, tus intereses y lo que buscas en una pareja. Sin chat: si ambos os dais match, reserváis una cita y os conocéis en persona.',
+  title: 'REALFACE | Conocer gente de 40 a 70 años, en persona',
+  description: 'REALFACE presenta a personas de 40 a 70 años que quieren una relación, una amistad o buenos planes. Perfiles verificados a mano y sin chats eternos: os conocéis en persona.',
 }
 
 export default function RootLayout({ children }) {

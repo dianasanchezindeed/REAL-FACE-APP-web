@@ -1,17 +1,15 @@
 import Image from 'next/image'
+import cena from '../public/fotos/cena.jpg'
+import paseo from '../public/fotos/paseo.jpg'
+import amalfi from '../public/fotos/amalfi.jpg'
+import mar from '../public/fotos/mar.jpg'
+import montana from '../public/fotos/montana.jpg'
+import mirada from '../public/fotos/mirada.jpg'
 import Logo from './components/Logo'
 import CompatRing from './components/CompatRing'
 import SignupForm from './components/SignupForm'
 
 const CONTACT = 'realfacecommunity@gmail.com'
-const photo = (id) => `https://images.unsplash.com/${id}?w=2000&q=80&fm=jpg`
-
-// Fotografías de Unsplash (licencia gratuita, uso comercial permitido).
-const PHOTOS = {
-  paseo: photo('photo-1668943602547-ae6b95124d61'),
-  hombre: photo('photo-1738566061883-1b568c74b550'),
-}
-
 const IN_COMMON = [
   'Los dos buscáis una relación seria',
   'Los dos tenéis hijos',
@@ -78,7 +76,7 @@ export default function Home() {
         {/* HERO */}
         <section className="hero">
           <div className="hero-photo">
-            <Image src={PHOTOS.paseo} alt="Una pareja de pelo canoso pasea abrazada por una calle empedrada" fill priority sizes="(max-width: 900px) 100vw, 56vw"/>
+            <Image src={cena} alt="Un hombre y una mujer ríen durante una cena en un restaurante" fill priority placeholder="blur" sizes="(max-width: 900px) 100vw, 62vw"/>
           </div>
           <div className="hero-text">
             <h1>Una relación seria, después de los 40</h1>
@@ -117,6 +115,11 @@ export default function Home() {
             <ul className="boxes">
               {AUDIENCE.map(x => <li key={x.title}><h3>{x.title}</h3><p>{x.text}</p></li>)}
             </ul>
+            <div className="gallery">
+              <div className="photo"><Image src={paseo} alt="Una pareja pasea mirándose por un callejón" fill placeholder="blur" sizes="(max-width: 700px) 100vw, 45vw"/></div>
+              <div className="photo"><Image src={amalfi} alt="Una pareja abrazada sonríe frente a un pueblo junto al mar" fill placeholder="blur" sizes="(max-width: 700px) 50vw, 50vw"/></div>
+              <div className="photo"><Image src={mar} alt="Una pareja contempla el mar al atardecer" fill placeholder="blur" sizes="(max-width: 700px) 50vw, 50vw"/></div>
+            </div>
           </div>
         </section>
 
@@ -163,7 +166,10 @@ export default function Home() {
         {/* REALFACE ES DIFERENTE */}
         <section id="diferente" className="band ivory">
           <div className="wrap split split-diff">
-            <h2>REALFACE es diferente</h2>
+            <div>
+              <h2>REALFACE es diferente</h2>
+              <div className="photo diff-photo"><Image src={montana} alt="Una pareja sonríe durante una excursión por la montaña" fill placeholder="blur" sizes="(max-width: 900px) 100vw, 40vw"/></div>
+            </div>
             <dl className="stack">
               {DIFFERENT.map(x => <div key={x.title}><dt>{x.title}</dt><dd>{x.text}</dd></div>)}
             </dl>
@@ -173,8 +179,8 @@ export default function Home() {
         {/* SEGURIDAD */}
         <section id="seguridad" className="band white">
           <div className="wrap split split-photo-left">
-            <div className="photo square man">
-              <Image src={PHOTOS.hombre} alt="Un hombre de barba canosa sonríe a la cámara" fill sizes="(max-width: 900px) 100vw, 40vw"/>
+            <div className="photo landscape">
+              <Image src={mirada} alt="Una mujer mira a los ojos a un hombre de pelo canoso" fill placeholder="blur" sizes="(max-width: 900px) 100vw, 40vw"/>
             </div>
             <div>
               <h2>Con la tranquilidad de saber quién hay al otro lado</h2>

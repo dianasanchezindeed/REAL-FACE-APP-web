@@ -30,6 +30,8 @@ const FEATURES = [
 
 const REASONS = [
   'Ambos buscáis una relación estable y seria.',
+  'Ambos tenéis hijos.',
+  'Ninguno de los dos fumáis.',
   'Os gusta leer, especialmente libros de ciencia y literatura.',
   'Disfrutáis de planes como salir de tapas y descubrir restaurantes.',
   'Tenéis un estilo de vida activo y os gusta aprovechar los fines de semana.',
@@ -41,6 +43,13 @@ const STEPS = [
   { title: 'Te presentamos a 3 personas que pueden encajar contigo', text: 'De 3 en 3, con sus fotos y lo que tenéis en común. Solo elegimos a personas compatibles contigo.' },
   { title: 'Decidid los dos', text: 'Si hay interés mutuo, elegís juntos el plan, el día y la hora.' },
   { title: 'Encontraos en persona', text: 'Reserváis vuestra plaza, la cita queda confirmada y os conocéis.' },
+]
+
+const SCREENS = [
+  { src: '/app/2-perfil.webp', alt: 'perfil de María, 50 años, con un 82 % de compatibilidad y lo que tenéis en común' },
+  { src: '/app/3-match.webp', alt: 'es un match, el siguiente paso es veros en persona' },
+  { src: '/app/4-plan.webp', alt: 'elección del plan para la cita' },
+  { src: '/app/5-hora.webp', alt: 'elección del día y la hora de la cita' },
 ]
 
 const FAQ = [
@@ -154,14 +163,11 @@ export default function Home() {
 
         {/* DE LA COMPATIBILIDAD A LA CITA */}
         <section id="cita" className="band white">
-          <div className="wrap split split-photo-right">
-            <div>
-              <h2>Menos conversaciones. Más encuentros reales.</h2>
-              <p className="lead">Si los dos queréis, elegís el plan, el día y la hora.</p>
-            </div>
+          <div className="wrap">
+            <h2>Menos conversaciones. Más encuentros reales.</h2>
+            <p className="lead phones-lead">Si los dos queréis, elegís el plan, el día y la hora.</p>
             <div className="phones">
-              <img src="/app/4-plan.webp" alt="Pantalla de la app: elección del plan para la cita" width={440} height={880} loading="lazy"/>
-              <img src="/app/5-hora.webp" alt="Pantalla de la app: elección del día y la hora de la cita" width={440} height={880} loading="lazy"/>
+              {SCREENS.map(x => <img key={x.src} src={x.src} alt={`Pantalla de la app: ${x.alt}`} width={440} height={880} loading="lazy"/>)}
             </div>
           </div>
         </section>
@@ -173,7 +179,10 @@ export default function Home() {
               <div>
                 <h2>Tu tiempo tiene valor. El de la otra persona también.</h2>
                 <p className="lead">RealFace apuesta por personas que tienen una intención real de conocer a alguien.</p>
-                <p className="price">Las citas son 15 € por persona.</p>
+                <div>
+                  <p className="price">Reserva tu cita por 15 € por persona.</p>
+                  <p className="fine">(La consumición no está incluida)</p>
+                </div>
                 <ul className="terms">
                   <li>Solo se paga cuando los dos decidís conoceros.</li>
                   <li>Si la otra persona cancela, te devolvemos el dinero.</li>
@@ -195,7 +204,7 @@ export default function Home() {
             </div>
             <div>
               <h2>Con la tranquilidad de saber quién hay al otro lado</h2>
-              <p className="lead">Perfiles verificados por nuestro equipo humano.</p>
+              <p className="lead">Perfiles verificados por nuestro equipo.</p>
             </div>
           </div>
         </section>

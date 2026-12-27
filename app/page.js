@@ -1,9 +1,10 @@
 import Image from 'next/image'
 import cena from '../public/fotos/cena.jpg'
 import paseo from '../public/fotos/paseo.jpg'
-import amalfi from '../public/fotos/amalfi.jpg'
 import mar from '../public/fotos/mar.jpg'
 import sofia from '../public/fotos/sofia.jpg'
+import verificado from '../public/fotos/verificado.png'
+import Icon from './components/Icon'
 import Logo from './components/Logo'
 import CompatRing from './components/CompatRing'
 import SignupForm from './components/SignupForm'
@@ -17,12 +18,12 @@ const AUDIENCE = [
   { title: 'Llevas tiempo sin pareja', text: 'Y las aplicaciones de siempre no parecen hechas para ti.' },
 ]
 
-const DIFFERENT = [
-  { title: 'No pierdes el tiempo', text: 'Ves directamente a personas que encajan contigo, sin pasar fotos sin fin.' },
-  { title: 'Sabes por qué encajáis', text: 'Además de ver sus fotos, te explicamos por qué podéis encajar con cada persona.' },
-  { title: 'Perfiles verificados', text: 'Cada perfil se verifica con un selfie que revisa nuestro equipo.' },
-  { title: 'Sin chat ni conversaciones interminables', text: 'Nada de mensajes que no llevan a ninguna parte. Si os interesáis los dos, podéis reservar una cita.' },
-  { title: 'Os conocéis en persona', text: 'Te proponemos personas compatibles y, si hay interés mutuo, os veis en una cita presencial.' },
+const FEATURES = [
+  { icon: 'chat', title: 'Sin chat ni conversaciones interminables', text: 'Muchos mensajes acaban en nada. Aquí, si os gustáis los dos, quedáis.' },
+  { icon: 'persona', title: 'Solo ves a quien encaja contigo', text: 'No te enseñamos a nadie más.' },
+  { icon: 'numero', title: 'Sabes por qué encajáis', text: 'Con un porcentaje de compatibilidad y lo que tenéis en común.' },
+  { icon: 'verificado', title: 'Perfiles verificados', text: 'Nuestro equipo revisa cada perfil con un selfie.' },
+  { icon: 'cita', title: 'Os conocéis en persona', text: 'El siguiente paso es una cita de verdad.' },
 ]
 
 const REASONS = [
@@ -35,15 +36,9 @@ const REASONS = [
 
 const STEPS = [
   { title: 'Cuéntanos quién eres', text: 'Respondes unas preguntas sobre tu carácter, tus valores y lo que buscas.' },
-  { title: 'Conoce a tres personas', text: 'Te las presentamos de tres en tres, con sus fotos y lo que tenéis en común.' },
+  { title: 'Te presentamos a 3 personas que pueden encajar contigo', text: 'De 3 en 3, con sus fotos y lo que tenéis en común. Solo elegimos a personas compatibles contigo.' },
   { title: 'Decidid los dos', text: 'Si hay interés mutuo, elegís juntos el plan, el día y la hora.' },
   { title: 'Encontraos en persona', text: 'Reserváis vuestra plaza, la cita queda confirmada y os conocéis.' },
-]
-
-const PRICES = [
-  { what: 'Apuntarte a la lista de espera', price: 'Gratis' },
-  { what: 'Acceso a RealFace', price: 'De pago', note: 'Te diremos el precio antes del lanzamiento, para que decidas con calma.' },
-  { what: 'Reservar tu plaza en una cita', price: '15 € por persona' },
 ]
 
 const FAQ = [
@@ -79,20 +74,23 @@ export default function Home() {
           </div>
           <div className="hero-text">
             <h1>RealFace</h1>
-            <p className="hero-claim">Para personas mayores de 40 años que buscan una relación seria.</p>
+            <p className="hero-claim">Para los de 40+ que buscan una relación seria.</p>
             <p>
               ¿Estás separado, divorciado, has perdido a tu pareja o simplemente llevas tiempo sin conocer a alguien especial?
               Quizá ha llegado el momento de empezar una nueva etapa.
             </p>
             <div className="actions">
-              <a href="#registro" className="btn btn-ivory">Únete a la lista de espera</a>
+              <div className="join">
+                <a href="#registro" className="btn btn-ivory">Únete a la lista de espera</a>
+                <p>Sé de los primeros en entrar</p>
+              </div>
               <a href="#diferente" className="text-link">Descubre RealFace</a>
             </div>
           </div>
         </section>
 
         {/* 2. IDENTIFICACIÓN */}
-        <section id="para-quien" className="band white">
+        <section id="para-quien" className="band ivory">
           <div className="wrap split split-photo-left">
             <div className="photo portrait">
               <Image src={paseo} alt="Una pareja pasea mirándose por un callejón" fill placeholder="blur" sizes="(max-width: 900px) 100vw, 42vw"/>
@@ -107,25 +105,12 @@ export default function Home() {
         </section>
 
         {/* 3. DIFERENCIA */}
-        <section id="diferente" className="band ivory">
-          <div className="wrap split split-diff">
-            <div>
-              <h2>No es otra app de citas más</h2>
-              <p>
-                Olvídate de deslizar perfiles sin parar, acumular conversaciones que no llegan a ninguna parte
-                o perder el tiempo con personas que no buscan lo mismo que tú.
-              </p>
-              <p>
-                RealFace utiliza tus preferencias, personalidad, intereses y objetivos sentimentales para presentarte
-                personas con las que realmente podrías encajar.
-              </p>
-              <p className="statement">
-                No tienes que buscar entre cientos de perfiles. Te presentamos personas seleccionadas por su compatibilidad contigo.
-              </p>
-            </div>
-            <dl className="stack">
-              {DIFFERENT.map(x => <div key={x.title}><dt>{x.title}</dt><dd>{x.text}</dd></div>)}
-            </dl>
+        <section id="diferente" className="band white">
+          <div className="wrap">
+            <h2>No es otra app de citas más</h2>
+            <ul className="features">
+              {FEATURES.map(x => <li key={x.title}><Icon name={x.icon}/><h3>{x.title}</h3><p>{x.text}</p></li>)}
+            </ul>
           </div>
         </section>
 
@@ -139,9 +124,9 @@ export default function Home() {
                 Comparamos vuestras respuestas y te contamos, con palabras claras, lo que tenéis en común.
               </p>
             </div>
-            <figure className="demo">
+            <div className="demo">
               <div className="photo">
-                <Image src={sofia} alt="Retrato de una mujer de pelo canoso que ríe" fill placeholder="blur" sizes="(max-width: 900px) 100vw, 38vw"/>
+                <Image src={sofia} alt="Retrato de una mujer morena que sonríe" fill placeholder="blur" sizes="(max-width: 900px) 100vw, 38vw"/>
               </div>
               <div className="demo-panel">
                 <div className="demo-head">
@@ -152,15 +137,14 @@ export default function Home() {
                   {REASONS.map(x => <li key={x}>{x}</li>)}
                 </ul>
               </div>
-              <figcaption>Ejemplo ilustrativo: Sofía no es una usuaria real. El porcentaje es una orientación; la decisión siempre es tuya.</figcaption>
-            </figure>
+            </div>
           </div>
         </section>
 
         {/* 5. CÓMO FUNCIONA */}
         <section id="como-funciona" className="band ivory">
           <div className="wrap">
-            <h2>De la primera pregunta a la primera cita</h2>
+            <h2>Cómo funciona</h2>
             <ol className="steps">
               {STEPS.map((x, i) => (
                 <li key={x.title}>
@@ -178,14 +162,7 @@ export default function Home() {
           <div className="wrap split split-photo-right">
             <div>
               <h2>Menos conversaciones. Más encuentros reales.</h2>
-              <p className="lead">
-                Si te interesa la persona que te presentamos, puedes mostrar tu interés.
-                Si el interés es mutuo, podéis pasar directamente a organizar una cita.
-              </p>
-              <p>
-                Sin semanas de conversaciones interminables. Sin tener que adivinar si la otra persona realmente quiere conocerte.
-              </p>
-              <p>La aplicación permite organizar el encuentro y reservar la cita.</p>
+              <p className="lead">Si los dos queréis, elegís el plan, el día y la hora.</p>
             </div>
             <div className="phones">
               <img src="/app/4-plan.webp" alt="Pantalla de la app: elección del plan para la cita" width={440} height={880} loading="lazy"/>
@@ -201,30 +178,25 @@ export default function Home() {
               <div>
                 <h2>Tu tiempo tiene valor. El de la otra persona también.</h2>
                 <p className="lead">RealFace apuesta por personas que tienen una intención real de conocer a alguien.</p>
-                <p>
-                  El acceso de pago y la reserva de las citas ayudan a crear una experiencia más comprometida
-                  y a reducir la participación de personas que no tienen un interés genuino en conocer a alguien.
-                </p>
-                <p className="statement">No buscamos acumular matches. Buscamos facilitar encuentros con intención.</p>
+                <p className="price">Las citas son <strong>15 € por persona</strong></p>
+                <ul className="terms">
+                  <li>Solo se paga cuando los dos decidís conoceros.</li>
+                  <li>Si la otra persona cancela, te devolvemos el dinero.</li>
+                </ul>
               </div>
               <div className="photo landscape">
                 <Image src={mar} alt="Una pareja contempla el mar al atardecer" fill placeholder="blur" sizes="(max-width: 900px) 100vw, 42vw"/>
               </div>
             </div>
-            <dl className="prices">
-              {PRICES.map(x => (
-                <div key={x.what}><dt>{x.what}{x.note && <span>{x.note}</span>}</dt><dd>{x.price}</dd></div>
-              ))}
-            </dl>
-            <p className="note">La cita solo se paga cuando los dos habéis decidido conoceros. Lo que consumáis va aparte.</p>
           </div>
         </section>
 
         {/* 7. SEGURIDAD */}
         <section id="seguridad" className="band white">
-          <div className="wrap split split-photo-left">
-            <div className="photo landscape">
-              <Image src={amalfi} alt="Una pareja abrazada sonríe frente a un pueblo junto al mar" fill placeholder="blur" sizes="(max-width: 900px) 100vw, 42vw"/>
+          <div className="wrap split split-verified">
+            <div className="verified">
+              <div className="photo"><Image src={sofia} alt="Una mujer morena sonríe a la cámara" fill placeholder="blur" sizes="(max-width: 900px) 100vw, 26vw"/></div>
+              <div className="verified-shot"><Image src={verificado} alt="Pantalla de la app: perfil verificado. Tu selfie ha sido verificado. Los demás verán la insignia junto a tu nombre." sizes="(max-width: 900px) 100vw, 26vw"/></div>
             </div>
             <div>
               <h2>Con la tranquilidad de saber quién hay al otro lado</h2>
@@ -249,7 +221,7 @@ export default function Home() {
             <div>
               <h2>Únete a RealFace</h2>
               <p className="lead">Déjanos tus datos y te escribiremos cuando lancemos en tu ciudad. Empezamos por Madrid, Barcelona y Sevilla.</p>
-              <p className="note">Apuntarte a la lista de espera es gratis y sin compromiso. Puedes darte de baja cuando quieras.</p>
+              <p className="note">Puedes darte de baja cuando quieras.</p>
             </div>
             <SignupForm />
           </div>

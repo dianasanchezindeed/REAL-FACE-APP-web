@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Logo from './components/Logo'
+import CompatRing from './components/CompatRing'
 import SignupForm from './components/SignupForm'
 
 const CONTACT = 'realfacecommunity@gmail.com'
@@ -8,24 +9,23 @@ const photo = (id) => `https://images.unsplash.com/${id}?w=2000&q=80&fm=jpg`
 // Fotografías de Unsplash (licencia gratuita, uso comercial permitido).
 const PHOTOS = {
   paseo: photo('photo-1668943602547-ae6b95124d61'),
-  pareja: photo('photo-1625690988910-fedcd2be5e2e'),
-  risa: photo('photo-1797800920314-cd1cc31ec773'),
   hombre: photo('photo-1738566061883-1b568c74b550'),
-  cena: photo('photo-1581954548122-4dff8989c0f7'),
 }
 
-const EXPERIENCE = [
-  { title: 'Conexiones', text: 'Te presentamos a pocas personas y bien elegidas, con los motivos por los que podéis entenderos.' },
-  { title: 'Comunidad', text: 'Gente en un momento de la vida parecido al tuyo, que sabe lo que quiere y no tiene prisa por fingir.' },
-  { title: 'Experiencias', text: 'Un café, una cena, un buen plan. Lo importante pasa en persona, no en una pantalla.' },
+const IN_COMMON = [
+  'Los dos buscáis una relación seria',
+  'Los dos tenéis hijos',
+  'Compartís un estilo de vida activo',
+  'Os gusta viajar y hacer senderismo',
+  'Queréis seguir viviendo en la misma ciudad',
+  'Os interesa hablar de psicología, historia y arte',
 ]
 
 const AUDIENCE = [
-  { title: 'Te has divorciado', text: 'y te apetece volver a conocer a alguien, esta vez a tu manera.' },
-  { title: 'Te has separado', text: 'y estás reconstruyendo tu día a día, con espacio para gente nueva.' },
-  { title: 'Has perdido a tu pareja', text: 'y quieres compañía, a tu ritmo y sin dar explicaciones.' },
-  { title: 'Llevas tiempo sin pareja', text: 'y las aplicaciones de siempre no parecen hechas para ti.' },
-  { title: 'Buscas ampliar tu círculo', text: 'porque también se empieza de nuevo con amigos y con planes.' },
+  { title: 'Te has divorciado', text: 'Y te apetece volver a conocer a alguien, esta vez a tu manera.' },
+  { title: 'Te has separado', text: 'Y estás reconstruyendo tu día a día, con espacio para una persona nueva.' },
+  { title: 'Has perdido a tu pareja', text: 'Y quieres volver a tener a alguien a tu lado, a tu ritmo.' },
+  { title: 'Llevas tiempo sin pareja', text: 'Y las aplicaciones de siempre no parecen hechas para ti.' },
 ]
 
 const STEPS = [
@@ -35,24 +35,26 @@ const STEPS = [
   { title: 'Encontraos en persona', text: 'Reserváis vuestra plaza, la cita queda confirmada y os conocéis.' },
 ]
 
-const SAFETY = [
-  { title: 'Personas comprobadas', text: 'Nuestro equipo revisa a mano cada perfil con un selfie. Sin esa verificación no se puede reservar ninguna cita.' },
-  { title: 'Tú pones los límites', text: 'Puedes bloquear o denunciar cualquier perfil en todo momento.' },
-  { title: 'Tus datos son tuyos', text: 'No los vendemos. Puedes pedirnos verlos, corregirlos o borrarlos cuando quieras.' },
+const DIFFERENT = [
+  { title: 'No pierdes el tiempo', text: 'Ves directamente a personas que encajan contigo, sin pasar fotos sin fin.' },
+  { title: 'Sabes por qué encajáis', text: 'Además de ver sus fotos, te explicamos por qué podéis encajar con cada persona.' },
+  { title: 'Perfiles verificados', text: 'Cada perfil se verifica con un selfie que revisa nuestro equipo.' },
+  { title: 'Sin chat ni conversaciones interminables', text: 'Nada de mensajes que no llevan a ninguna parte. Si os interesáis los dos, podéis reservar una cita.' },
+  { title: 'Os conocéis en persona', text: 'Te proponemos personas compatibles y, si hay interés mutuo, os veis en una cita presencial.' },
 ]
 
 const PRICES = [
   { what: 'Registrarte y crear tu perfil', price: 'Gratis' },
   { what: 'Ver a las personas compatibles contigo', price: 'Gratis' },
-  { what: 'Reservar tu plaza en una cita', price: '10 € por persona' },
+  { what: 'Reservar tu plaza en una cita', price: '15 € por persona' },
 ]
 
 const FAQ = [
-  { q: '¿Cuándo puedo empezar?', a: 'La aplicación todavía no está abierta. Si te registras ahora, te escribiremos por correo en cuanto puedas entrar. Empezaremos en Madrid, Barcelona y Sevilla, y después iremos llegando a más ciudades.' },
-  { q: '¿Es solo para buscar pareja?', a: 'No. Hay quien busca una relación estable y quien prefiere empezar por la amistad o por compartir planes. Tú dices qué quieres.' },
+  { q: '¿Es solo para buscar pareja?', a: 'Sí. REALFACE es para personas que buscan una relación seria.' },
+  { q: '¿Cuándo puedo empezar?', a: 'Regístrate, déjanos tu correo y te avisamos cuando lancemos en tu ciudad. Empezaremos por Madrid, Barcelona y Sevilla.' },
+  { q: '¿Qué edad hay que tener?', a: 'Más de 40 años, aproximadamente.' },
   { q: '¿Por qué no hay chat?', a: 'Porque muchas conversaciones se alargan durante semanas y no llegan a nada. En REALFACE, si os interesáis los dos, el siguiente paso es quedar en persona.' },
   { q: '¿Tengo que entender mucho de tecnología?', a: 'No. Solo necesitas un móvil y una dirección de correo. Si te atascas, escríbenos y te ayudamos.' },
-  { q: '¿Qué edad hay que tener?', a: 'REALFACE está pensado para personas de 40 a 70 años. El registro está abierto a cualquier persona mayor de edad.' },
   { q: '¿Cómo borro mi registro?', a: `Escríbenos a ${CONTACT} desde el correo con el que te registraste y eliminaremos tus datos.` },
 ]
 
@@ -73,56 +75,52 @@ export default function Home() {
       </header>
 
       <main>
-        {/* 1. HERO */}
+        {/* HERO */}
         <section className="hero">
           <div className="hero-photo">
             <Image src={PHOTOS.paseo} alt="Una pareja de pelo canoso pasea abrazada por una calle empedrada" fill priority sizes="(max-width: 900px) 100vw, 56vw"/>
           </div>
           <div className="hero-text">
-            <h1>Tu próximo capítulo empieza aquí</h1>
+            <h1>Una relación seria, después de los 40</h1>
             <p className="lead">
-              REALFACE presenta a personas de 40 a 70 años que quieren una relación, una amistad o buenos planes.
-              Sin chats eternos: os conocéis en persona.
+              REALFACE es para personas de más de 40 años. Te presentamos a quien de verdad encaja contigo
+              y os conocéis en persona, sin chats eternos.
             </p>
             <div className="actions">
               <a href="#registro" className="btn btn-ivory">Únete a REALFACE</a>
-              <a href="#experiencia" className="text-link">Descubre la experiencia</a>
+              <a href="#como-funciona" className="text-link">Mira cómo funciona</a>
             </div>
             <p className="hero-trust">Registro gratuito. Nuestro equipo verifica a mano cada perfil.</p>
           </div>
         </section>
 
-        {/* 2. LA EXPERIENCIA */}
-        <section id="experiencia" className="band ivory">
-          <div className="wrap split split-photo-left">
-            <div className="photo tall">
-              <Image src={PHOTOS.pareja} alt="Un hombre besa en la frente a una mujer de pelo canoso, junto a un árbol" fill sizes="(max-width: 900px) 100vw, 40vw"/>
+        {/* COMPATIBILIDAD: PORCENTAJE */}
+        <section id="encajan" className="band ivory">
+          <div className="wrap split split-ring">
+            <div className="ring-side">
+              <CompatRing />
             </div>
             <div>
-              <h2>Conexiones reales. Personas reales. Vida real.</h2>
-              <dl className="stack">
-                {EXPERIENCE.map(x => <div key={x.title}><dt>{x.title}</dt><dd>{x.text}</dd></div>)}
-              </dl>
-            </div>
-          </div>
-        </section>
-
-        {/* 3. PARA QUIÉN */}
-        <section id="para-quien" className="band white">
-          <div className="wrap split split-photo-right">
-            <div>
-              <h2>Para quien ya ha vivido y quiere seguir viviendo</h2>
-              <ul className="audience">
-                {AUDIENCE.map(x => <li key={x.title}><strong>{x.title}</strong> {x.text}</li>)}
+              <h2>Solo personas que realmente encajan contigo</h2>
+              <p className="lead">Por ejemplo, esto es lo que Sofía y tú podríais tener en común:</p>
+              <ul className="common">
+                {IN_COMMON.map(x => <li key={x}>{x}</li>)}
               </ul>
             </div>
-            <div className="photo square">
-              <Image src={PHOTOS.risa} alt="Una mujer de melena rizada se ríe a carcajadas en una cena" fill sizes="(max-width: 900px) 100vw, 40vw"/>
-            </div>
           </div>
         </section>
 
-        {/* 4. CÓMO FUNCIONA */}
+        {/* PARA QUIÉN */}
+        <section id="para-quien" className="band white">
+          <div className="wrap">
+            <h2>Para quien ya ha vivido y quiere seguir viviendo</h2>
+            <ul className="boxes">
+              {AUDIENCE.map(x => <li key={x.title}><h3>{x.title}</h3><p>{x.text}</p></li>)}
+            </ul>
+          </div>
+        </section>
+
+        {/* CÓMO FUNCIONA */}
         <section id="como-funciona" className="band ivory">
           <div className="wrap">
             <h2>De la primera pregunta a la primera cita</h2>
@@ -138,7 +136,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 5. COMPATIBILIDAD */}
+        {/* COMPATIBILIDAD */}
         <section id="compatibilidad" className="band navy">
           <div className="wrap split split-photo-right">
             <div>
@@ -162,7 +160,17 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 6. SEGURIDAD */}
+        {/* REALFACE ES DIFERENTE */}
+        <section id="diferente" className="band ivory">
+          <div className="wrap split split-diff">
+            <h2>REALFACE es diferente</h2>
+            <dl className="stack">
+              {DIFFERENT.map(x => <div key={x.title}><dt>{x.title}</dt><dd>{x.text}</dd></div>)}
+            </dl>
+          </div>
+        </section>
+
+        {/* SEGURIDAD */}
         <section id="seguridad" className="band white">
           <div className="wrap split split-photo-left">
             <div className="photo square man">
@@ -170,30 +178,12 @@ export default function Home() {
             </div>
             <div>
               <h2>Con la tranquilidad de saber quién hay al otro lado</h2>
-              <dl className="stack">
-                {SAFETY.map(x => <div key={x.title}><dt>{x.title}</dt><dd>{x.text}</dd></div>)}
-              </dl>
-              <p>¿Tienes dudas? Escríbenos a <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
+              <p className="lead">Perfiles verificados por nuestro equipo humano.</p>
             </div>
           </div>
         </section>
 
-        {/* 7. EVENTOS */}
-        <section id="eventos" className="events">
-          <Image src={PHOTOS.cena} alt="Un grupo brinda en una cena a la luz de las velas" fill sizes="100vw"/>
-          <div className="wrap">
-            <div className="events-text">
-              <h2>Encuentros REALFACE</h2>
-              <p>
-                Estamos preparando encuentros en grupos pequeños: cenas, catas, paseos y visitas culturales.
-                Quien se registre ahora será el primero en saber las fechas.
-              </p>
-              <a href="#registro" className="btn btn-burgundy">Únete a REALFACE</a>
-            </div>
-          </div>
-        </section>
-
-        {/* 8. PRECIO */}
+        {/* PRECIO */}
         <section id="precio" className="band ivory">
           <div className="wrap narrow">
             <h2>Un precio claro, sin suscripción</h2>
@@ -204,7 +194,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 9. PREGUNTAS */}
+        {/* PREGUNTAS */}
         <section id="preguntas" className="band white">
           <div className="wrap narrow">
             <h2>Preguntas frecuentes</h2>
@@ -214,12 +204,12 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 10. REGISTRO */}
+        {/* REGISTRO */}
         <section id="registro" className="band navy">
           <div className="wrap split split-form">
             <div>
-              <h2>Empieza por tres datos</h2>
-              <p className="lead">Tu correo, tu edad y tu situación. Nada más por ahora. Te avisaremos cuando puedas empezar.</p>
+              <h2>Apúntate y te avisamos</h2>
+              <p className="lead">Déjanos tus datos y te escribiremos cuando lancemos en tu ciudad. Empezamos por Madrid, Barcelona y Sevilla.</p>
               <p className="note">Sin coste y sin compromiso. Puedes darte de baja cuando quieras.</p>
             </div>
             <SignupForm />

@@ -15,12 +15,13 @@ const STATUSES = [
   { value: 'soltero', label: 'Soltero/a' },
   { value: 'viudo', label: 'Viudo/a' },
 ]
+const CITIES = ['Madrid', 'Barcelona', 'Sevilla', 'Otra ciudad']
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const EMAIL_MAX = 254
-const FIELD_ORDER = ['email', 'age', 'status', 'privacy']
+const FIELD_ORDER = ['email', 'age', 'city', 'cityOther', 'status', 'privacy']
 
 export default function SignupForm() {
-  const [form, setForm] = useState({ email: '', age: '', status: '', privacy: false, marketing: false })
+  const [form, setForm] = useState({ email: '', age: '', city: '', cityOther: '', status: '', privacy: false, marketing: false })
   const [errors, setErrors] = useState({})
   const [state, setState] = useState('idle') // idle | sending | done | failed
   const formRef = useRef(null)
@@ -49,6 +50,8 @@ export default function SignupForm() {
     if (email.length > EMAIL_MAX || !EMAIL_RE.test(email)) e.email = 'Escribe un correo completo, por ejemplo ana@correo.com.'
     if (!form.age) e.age = 'Escribe tu edad.'
     else if (age < 18) e.age = 'REALFACE es solo para mayores de 18 años.'
+    if (!form.city) e.city = 'Elige tu ciudad.'
+    else if (form.city === 'Otra ciudad' && form.cityOther.trim().length < 2) e.cityOther = 'Escribe tu ciudad.'
     if (!form.status) e.status = 'Elige una opción.'
     if (!form.privacy) e.privacy = 'Para registrarte, marca esta casilla.'
     return e
@@ -72,6 +75,8 @@ export default function SignupForm() {
         p_email: form.email.trim().toLowerCase(),
         p_age: Number(form.age),
         p_marital_status: form.status,
+        p_city: form.city,
+        p_city_other: form.city === 'Otra ciudad' ? form.cityOther.trim() : null,
         p_privacy_accepted: form.privacy,
         p_marketing_consent: form.marketing,
         p_source: origin.source,
@@ -89,7 +94,7 @@ export default function SignupForm() {
   if (state === 'done') return (
     <div className="form-card form-done" ref={doneRef} tabIndex={-1} role="status">
       <h3>Ya formas parte de REALFACE</h3>
-      <p>Hemos guardado tu registro. Te escribiremos a <strong>{form.email.trim()}</strong> cuando puedas empezar.</p>
+      <p>Hemos guardado tu registro. Te escribiremos a <strong>{form.email.trim()}</strong> cuando lancemos en tu ciudad.</p>
     </div>
   )
 
@@ -112,6 +117,23 @@ export default function SignupForm() {
           {err('age')}
         </div>
       </div>
+
+      <div>
+        <label htmlFor="rf-city" className="field-label">¿De qué ciudad eres?</label>
+        <select id="rf-city" name="city" className="field-input" value={form.city} onChange={e => set('city', e.target.value)} {...aria('city')}>
+          <option value="" disabled>Elige tu ciudad</option>
+          {CITIES.map(c => <option key={c} value={c}>{c}</option>)}
+        </select>
+        {err('city')}
+      </div>
+      {form.city === 'Otra ciudad' && (
+        <div>
+          <label htmlFor="rf-city-other" className="field-label">Escribe tu ciudad</label>
+          <input id="rf-city-other" name="cityOther" type="text" autoComplete="address-level2" maxLength={40} className="field-input"
+            value={form.cityOther} onChange={e => set('cityOther', e.target.value)} {...aria('cityOther')}/>
+          {err('cityOther')}
+        </div>
+      )}
 
       <fieldset aria-describedby={errors.status ? 'err-status' : undefined}>
         <legend className="field-label">Tu situación actual</legend>

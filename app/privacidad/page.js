@@ -33,7 +33,7 @@ export default function Privacidad() {
 
         <h2>2. Qué datos recogemos</h2>
         <ul>
-          <li>Los que escribes en el formulario: correo electrónico, edad y situación actual (separado/a, divorciado/a, soltero/a o viudo/a). Si te registraste antes de diciembre de 2026, también tu nombre, tu ciudad y tu tipo de móvil.</li>
+          <li>Los que escribes en el formulario: correo electrónico, edad, ciudad y situación actual (separado/a, divorciado/a, soltero/a o viudo/a). Si te registraste antes de diciembre de 2026, también tu nombre y tu tipo de móvil.</li>
           <li>Si aceptas o no la política de privacidad y, si lo marcas, tu consentimiento para recibir novedades y promociones.</li>
           <li>Datos técnicos del registro: la fecha y cómo llegaste a la web (por ejemplo, desde un anuncio de Facebook o Instagram, o directamente).</li>
           <li>Solo si aceptas las cookies de medición: datos de navegación recogidos por el Pixel de Meta (ver apartado 8).</li>
@@ -42,8 +42,8 @@ export default function Privacidad() {
 
         <h2>3. Para qué los usamos</h2>
         <ul>
-          <li>Para avisarte por correo electrónico cuando puedas empezar a utilizar REALFACE.</li>
-          <li>Para organizar el lanzamiento: saber qué edades y situaciones personales tienen las personas interesadas y adaptar el servicio a ellas. Este análisis lo hacemos de forma agregada.</li>
+          <li>Para avisarte por correo electrónico cuando lancemos REALFACE en tu ciudad.</li>
+          <li>Para organizar el lanzamiento: saber en qué ciudades hay más interés y qué edades y situaciones personales tienen las personas interesadas y adaptar el servicio a ellas. Este análisis lo hacemos de forma agregada.</li>
           <li>Para saber de forma agregada qué campañas publicitarias funcionan mejor.</li>
           <li>Solo si marcas la casilla opcional: para enviarte novedades y promociones de REALFACE.</li>
         </ul>
@@ -63,7 +63,7 @@ export default function Privacidad() {
         <h2>6. Cuánto tiempo los conservamos</h2>
         <p>
           Conservamos tus datos hasta que nos pidas que los borremos o retires tu consentimiento y, como
-          máximo, hasta 12 meses después de que REALFACE abra al público. Después los eliminamos.
+          máximo, hasta 12 meses después de que REALFACE esté disponible en tu ciudad. Después los eliminamos.
         </p>
 
         <h2>7. Con quién los compartimos</h2>

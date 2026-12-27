@@ -4,8 +4,8 @@ import './globals.css'
 import CookieConsent from './CookieConsent'
 
 export const metadata = {
-  title: 'REALFACE | Una relación seria, después de los 40',
-  description: 'REALFACE es para personas de más de 40 años que buscan una relación seria. Personas que encajan contigo, perfiles verificados por nuestro equipo y citas en persona, sin chats eternos.',
+  title: 'RealFace | Para mayores de 40 que buscan una relación seria',
+  description: 'RealFace te presenta a personas con las que tienes motivos reales para conectar. Descubres por qué podéis encajar y, si ambos queréis, os conocéis en persona.',
 }
 
 export default function RootLayout({ children }) {

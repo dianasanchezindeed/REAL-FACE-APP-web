@@ -2,8 +2,8 @@ import Logo from '../components/Logo'
 import CookieSettingsButton from './CookieSettingsButton'
 
 export const metadata = {
-  title: 'Política de privacidad | REALFACE',
-  description: 'Cómo trata REALFACE los datos del formulario de registro de realfacecommunity.com.',
+  title: 'Política de privacidad | RealFace',
+  description: 'Cómo trata RealFace los datos del formulario de registro de realfacecommunity.com.',
 }
 
 const CONTACT = 'realfacecommunity@gmail.com'
@@ -22,12 +22,12 @@ export default function Privacidad() {
         <p>
           Esta política explica cómo tratamos los datos que nos facilitas a través del formulario
           de registro de realfacecommunity.com, y las cookies de medición de esta web.
-          No se aplica al uso de la aplicación REALFACE, que tiene su propia política de privacidad.
+          No se aplica al uso de la aplicación RealFace, que tiene su propia política de privacidad.
         </p>
 
         <h2>1. Quién es el responsable</h2>
         <p>
-          El responsable del tratamiento es el titular del proyecto REALFACE. Puedes contactar con nosotros
+          El responsable del tratamiento es el titular del proyecto RealFace. Puedes contactar con nosotros
           para cualquier cuestión sobre tus datos en <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.
         </p>
 
@@ -42,10 +42,10 @@ export default function Privacidad() {
 
         <h2>3. Para qué los usamos</h2>
         <ul>
-          <li>Para avisarte por correo electrónico cuando lancemos REALFACE en tu ciudad.</li>
+          <li>Para avisarte por correo electrónico cuando lancemos RealFace en tu ciudad.</li>
           <li>Para organizar el lanzamiento: saber en qué ciudades hay más interés y qué edades y situaciones personales tienen las personas interesadas y adaptar el servicio a ellas. Este análisis lo hacemos de forma agregada.</li>
           <li>Para saber de forma agregada qué campañas publicitarias funcionan mejor.</li>
-          <li>Solo si marcas la casilla opcional: para enviarte novedades y promociones de REALFACE.</li>
+          <li>Solo si marcas la casilla opcional: para enviarte novedades y promociones de RealFace.</li>
         </ul>
         <p>No tomamos decisiones automatizadas sobre ti con estos datos.</p>
 
@@ -58,12 +58,12 @@ export default function Privacidad() {
         </p>
 
         <h2>5. Edad mínima</h2>
-        <p>REALFACE es solo para mayores de 18 años. Si tienes menos de 18 años, no envíes el formulario.</p>
+        <p>RealFace es solo para mayores de 18 años. Si tienes menos de 18 años, no envíes el formulario.</p>
 
         <h2>6. Cuánto tiempo los conservamos</h2>
         <p>
           Conservamos tus datos hasta que nos pidas que los borremos o retires tu consentimiento y, como
-          máximo, hasta 12 meses después de que REALFACE esté disponible en tu ciudad. Después los eliminamos.
+          máximo, hasta 12 meses después de que RealFace esté disponible en tu ciudad. Después los eliminamos.
         </p>
 
         <h2>7. Con quién los compartimos</h2>

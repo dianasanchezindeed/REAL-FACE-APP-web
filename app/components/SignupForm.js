@@ -49,7 +49,7 @@ export default function SignupForm() {
     const age = Number(form.age)
     if (email.length > EMAIL_MAX || !EMAIL_RE.test(email)) e.email = 'Escribe un correo completo, por ejemplo ana@correo.com.'
     if (!form.age) e.age = 'Escribe tu edad.'
-    else if (age < 18) e.age = 'REALFACE es solo para mayores de 18 años.'
+    else if (age < 18) e.age = 'RealFace es solo para mayores de 18 años.'
     if (!form.city) e.city = 'Elige tu ciudad.'
     else if (form.city === 'Otra ciudad' && form.cityOther.trim().length < 2) e.cityOther = 'Escribe tu ciudad.'
     if (!form.status) e.status = 'Elige una opción.'
@@ -93,7 +93,7 @@ export default function SignupForm() {
 
   if (state === 'done') return (
     <div className="form-card form-done" ref={doneRef} tabIndex={-1} role="status">
-      <h3>Ya formas parte de REALFACE</h3>
+      <h3>Ya estás en la lista de RealFace</h3>
       <p>Hemos guardado tu registro. Te escribiremos a <strong>{form.email.trim()}</strong> cuando lancemos en tu ciudad.</p>
     </div>
   )
@@ -157,12 +157,12 @@ export default function SignupForm() {
         {err('privacy')}
         <label className="check">
           <input type="checkbox" checked={form.marketing} onChange={e => set('marketing', e.target.checked)}/>
-          <span>Quiero recibir también novedades de REALFACE (opcional).</span>
+          <span>Quiero recibir también novedades de RealFace (opcional).</span>
         </label>
       </div>
 
       <button type="submit" className="btn btn-burgundy btn-wide" disabled={state === 'sending'}>
-        {state === 'sending' ? 'Guardando tu registro…' : 'Únete a REALFACE'}
+        {state === 'sending' ? 'Guardando tu registro…' : 'Únete a la lista de espera'}
       </button>
       {state === 'failed' && (
         <p className="field-error" role="alert">

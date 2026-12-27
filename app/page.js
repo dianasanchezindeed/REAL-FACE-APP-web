@@ -3,10 +3,12 @@ import cena from '../public/fotos/cena.jpg'
 import paseo from '../public/fotos/paseo.jpg'
 import mar from '../public/fotos/mar.jpg'
 import sofia from '../public/fotos/sofia.jpg'
+import hombre from '../public/fotos/verificado-hombre.jpg'
 import verificado from '../public/fotos/verificado.png'
 import Icon from './components/Icon'
 import Logo from './components/Logo'
 import CompatRing from './components/CompatRing'
+import Menu from './components/Menu'
 import SignupForm from './components/SignupForm'
 
 const CONTACT = 'realfacecommunity@gmail.com'
@@ -57,13 +59,10 @@ export default function Home() {
 
       <header className="nav">
         <Logo />
-        <nav aria-label="Principal">
-          <a href="#compatibilidad">Compatibilidad</a>
-          <a href="#como-funciona">Cómo funciona</a>
-          <a href="#precio">Precio</a>
-          <a href="#seguridad">Seguridad</a>
-        </nav>
-        <a href="#registro" className="btn btn-ivory btn-small">Únete</a>
+        <div className="nav-right">
+          <a href="#registro" className="btn btn-gold btn-small">Únete</a>
+          <Menu />
+        </div>
       </header>
 
       <main>
@@ -74,15 +73,11 @@ export default function Home() {
           </div>
           <div className="hero-text">
             <h1>RealFace</h1>
-            <p className="hero-claim">Para los de 40+ que buscan una relación seria.</p>
-            <p>
-              ¿Estás separado, divorciado, has perdido a tu pareja o simplemente llevas tiempo sin conocer a alguien especial?
-              Quizá ha llegado el momento de empezar una nueva etapa.
-            </p>
+            <p className="hero-claim">Para los solteros de +40 que buscan una relación seria.</p>
             <div className="actions">
               <div className="join">
-                <a href="#registro" className="btn btn-ivory">Únete a la lista de espera</a>
-                <p>Sé de los primeros en entrar</p>
+                <a href="#registro" className="btn btn-gold">Únete a la lista de espera</a>
+                <p>Más de 800 personas apuntadas</p>
               </div>
               <a href="#diferente" className="text-link">Descubre RealFace</a>
             </div>
@@ -178,7 +173,7 @@ export default function Home() {
               <div>
                 <h2>Tu tiempo tiene valor. El de la otra persona también.</h2>
                 <p className="lead">RealFace apuesta por personas que tienen una intención real de conocer a alguien.</p>
-                <p className="price">Las citas son <strong>15 € por persona</strong></p>
+                <p className="price">Las citas son 15 € por persona.</p>
                 <ul className="terms">
                   <li>Solo se paga cuando los dos decidís conoceros.</li>
                   <li>Si la otra persona cancela, te devolvemos el dinero.</li>
@@ -195,7 +190,7 @@ export default function Home() {
         <section id="seguridad" className="band white">
           <div className="wrap split split-verified">
             <div className="verified">
-              <div className="photo"><Image src={sofia} alt="Una mujer morena sonríe a la cámara" fill placeholder="blur" sizes="(max-width: 900px) 100vw, 26vw"/></div>
+              <div className="photo"><Image src={hombre} alt="Un hombre de pelo canoso sonríe a la cámara" fill placeholder="blur" sizes="(max-width: 900px) 100vw, 26vw"/></div>
               <div className="verified-shot"><Image src={verificado} alt="Pantalla de la app: perfil verificado. Tu selfie ha sido verificado. Los demás verán la insignia junto a tu nombre." sizes="(max-width: 900px) 100vw, 26vw"/></div>
             </div>
             <div>

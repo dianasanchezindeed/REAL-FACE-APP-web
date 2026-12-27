@@ -161,7 +161,7 @@ export default function SignupForm() {
         </label>
       </div>
 
-      <button type="submit" className="btn btn-burgundy btn-wide" disabled={state === 'sending'}>
+      <button type="submit" className="btn btn-gold btn-wide" disabled={state === 'sending'}>
         {state === 'sending' ? 'Guardando tu registro…' : 'Únete a la lista de espera'}
       </button>
       {state === 'failed' && (
